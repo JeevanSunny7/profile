@@ -160,77 +160,48 @@
     }
 
     /* Avatar */
-
     .avatar {
       position: relative;
-
       width: clamp(76px, 12vw, 120px);
       height: clamp(76px, 12vw, 120px);
-
       flex-shrink: 0;
-
-      padding: 0;
-
       overflow: hidden;
-
       border: 1px solid var(--line);
       border-radius: 22px;
-
       background: var(--accent-soft);
       color: var(--accent);
-
-      cursor: pointer;
     }
-
-    /* Profile Picture */
 
     .avatar img {
-      position: absolute;
-      inset: 0;
-
       width: 100%;
       height: 100%;
-
       object-fit: cover;
-
-      transition: opacity 0.3s ease,
-        transform 0.3s ease;
     }
 
-    /* Profile Initials */
-
+    /* Show initials only when the image is unavailable */
     .avatar-text {
       position: absolute;
       inset: 0;
-
-      display: grid;
+      display: none;
       place-items: center;
-
       font-size: clamp(26px, 4vw, 45px);
       font-weight: 800;
-
-      opacity: 0;
-      transform: scale(0.8);
-
-      transition: opacity 0.3s ease,
-        transform 0.3s ease;
+      transition: transform 0.3s ease;
     }
 
-    /* Hover Effect */
-
-    .avatar:hover img,
-    .avatar.active img {
-      opacity: 0;
-      transform: scale(1.1);
+    .avatar.image-missing img {
+      display: none;
     }
 
-    .avatar:hover .avatar-text,
-    .avatar.active .avatar-text {
-      opacity: 1;
-      transform: scale(1);
+    .avatar.image-missing .avatar-text {
+      display: grid;
     }
 
-    .avatar:focus-visible,
+    /* Hover effect only for the fallback initials */
+    .avatar.image-missing:hover .avatar-text {
+      transform: scale(1.15);
+    }
+
     .toggle:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 4px;
@@ -514,16 +485,10 @@
 
       <header class="identity">
 
-        <button class="avatar" id="profileAvatar" type="button" aria-label="Toggle profile picture and initials"
-          aria-pressed="false">
-
-          <img src="profile_picture.jpeg" alt="Jeevan profile picture">
-
-          <span class="avatar-text" aria-hidden="true">
-            JS
-          </span>
-
-        </button>
+        <div class="avatar" id="profileAvatar" role="img" aria-label="Jeevan Sunny profile">
+          <img src="profile_picture.jpeg" onerror="this.parentElement.classList.add('image-missing')">
+          <span class="avatar-text" aria-hidden="true">JS</span>
+        </div>
 
         <div>
 
@@ -812,21 +777,6 @@
         contactToggle.textContent = "Hide Contact";
       }
     });
-    // Avatar Tap Functionality
-
-    const avatar =
-      document.getElementById("profileAvatar");
-
-    avatar.addEventListener("click", () => {
-
-      const active = avatar.classList.toggle("active");
-
-      avatar.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-    });
-
   </script>
 
 </body>
