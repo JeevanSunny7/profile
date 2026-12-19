@@ -31,11 +31,11 @@ Adjust the file names above to match your repository.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/your-repo-name.git
+   git clone https://github.com/JeevanSunny7/profile.git
    ```
 2. Open the folder:
    ```bash
-   cd your-repo-name
+   cd profile
    ```
 3. Open `index.html` in your browser. No build step or dependencies are needed.
 
